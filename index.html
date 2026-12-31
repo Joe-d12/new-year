@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Una carta para ti</title>
+<meta name="claude:search" content="Carta virtual de fin de año. Se toca un sobre sellado con una estrella, estallan fuegos artificiales y aparece un mensaje de buenos deseos.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+body{margin:0;min-height:100vh;display:grid;place-items:center;overflow-x:hidden;background:linear-gradient(165deg,#0d1440,#3b2a6e 55%,#9a4f86) fixed;font-family:Lora,Georgia,serif;color:#35294a}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;width:min(90vw,460px);padding:36px 0;text-align:center}
+h1{font:700 2.6rem 'Dancing Script',cursive;margin:0 0 56px;background:linear-gradient(90deg,#ffd889,#fff6dc,#ffb3c7,#ffd889);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 6s linear infinite}
+#s{all:unset;cursor:pointer;display:block;width:100%;aspect-ratio:3/2;position:relative;perspective:900px;animation:flota 3.5s ease-in-out infinite;filter:drop-shadow(0 0 28px #ffd88977)}
+#s:focus-visible{outline:3px solid #ffd889;outline-offset:8px}
+.fondo,.frente,.solapa,.hoja{position:absolute}
+.fondo{inset:0;background:#d9a86c;border-radius:10px}
+.hoja{inset:8% 6% 10%;background:#fffaf0;border-radius:6px;transition:transform .8s .6s}
+.frente{inset:0;background:linear-gradient(#f6d3a0,#efc088);border-radius:10px;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2}
+.solapa{inset:0 0 42%;background:#fbe0b4;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s,z-index 0s .4s;z-index:3}
+.sello{position:absolute;z-index:4;left:calc(50% - 36px);top:calc(58% - 36px);width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8f7bd8,#4a3691);color:#ffe3a0;font-size:38px;line-height:72px;animation:pulso 1.8s infinite;transition:opacity .3s}
+.abriendo .solapa{transform:rotateX(180deg);z-index:0}
+.abriendo .hoja{transform:translateY(-45%)}
+.abriendo .sello{opacity:0}
+.pista{color:#ffeccb;margin-top:26px}
+article{display:none;background:#fffaf0;border-radius:18px;padding:34px 26px;text-align:left;line-height:1.8;box-shadow:0 0 50px #ffd88966;border:2px solid #f2cd86}
+article p{margin:0 0 1em;opacity:0;animation:sube .9s forwards}
+article p:nth-child(2){animation-delay:.7s}article p:nth-child(3){animation-delay:1.4s}article p:nth-child(4){animation-delay:2.1s}
+article .fin{font:700 1.8rem 'Dancing Script',cursive;text-align:center;color:#7a3f8f;margin:0}
+.leer article{display:block;animation:sube .8s}
+.leer #s,.leer .pista{display:none}
+.leer h1{margin-bottom:24px}
+@keyframes sube{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes flota{50%{transform:translateY(-12px)}}
+@keyframes pulso{50%{box-shadow:0 0 0 14px #ffd88900}0%,100%{box-shadow:0 0 0 0 #ffd889aa}}
+@keyframes brillo{to{background-position:300%}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;animation-delay:0s!important}}
+.luna{position:fixed;top:calc(24px + env(safe-area-inset-top,0px));right:8%;width:54px;height:54px;border-radius:50%;box-shadow:-14px 10px 0 0 #ffe9b0;transform:translate(14px,-10px);filter:drop-shadow(0 0 12px #ffe9b0)}
+.anio{display:none;margin:28px 0 14px;font:700 3.4rem 'Dancing Script',cursive;color:#ffe3a0;text-shadow:0 0 12px #ffb347,0 0 32px #ff7ab6}
+.leer .anio{display:block;animation:sube 1s 2.8s both}
+.para{position:absolute;z-index:4;left:0;right:0;bottom:8%;font:700 1.7rem 'Dancing Script',cursive;color:#4a3691}
+article .nombre{font:700 1.7rem 'Dancing Script',cursive;color:#7a3f8f}
+article .firma{margin:14px 0 0;text-align:right;animation-delay:2.8s;font:700 1.6rem 'Dancing Script',cursive;color:#4a3691}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="luna"></div>
+<main id="m">
+<h1>Tengo algo para ti</h1>
+<button id="s" aria-label="Abrir la carta"><span class="fondo"></span><span class="hoja"></span><span class="frente"></span><span class="solapa"></span><span class="para">Para: Megadeth</span><span class="sello">★</span></button>
+<p class="pista">Toca el sobre para abrirlo</p>
+<article>
+<div class="nombre">Para: Megadeth</div>
+<p>Gracias por ser una de las razones por las que mis días de trabajo se vuelven más agradables. Coincidir contigo, aunque sea para compartir un saludo, le da al día un toque especial.</p>
+<p>Aprovecho estas fechas para desearte unas lindas fiestas. Que termines muy bien el año y que el que viene llegue lleno de alegrías, oportunidades y muchas cosas bonitas para ti.</p>
+<p>Ojalá el próximo año nos siga regalando esas pequeñas coincidencias y, quién sabe, alguna conversación que nos permita conocernos un poquito más.</p>
+<p class="fin">¡Que tengas un año maravilloso! ✨</p>
+</article>
+<div class="anio">¡Feliz 2027!</div>
+</main>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),m=document.getElementById('m');
+const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,ch=[];
+function medir(){W=c.width=innerWidth;H=c.height=innerHeight}
+medir();addEventListener('resize',medir);
+const luces=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4}));
+const faroles=Array.from({length:9},()=>({x:Math.random(),y:Math.random(),v:.02+Math.random()*.025}));
+function fuego(px,py){const h=Math.random()*360;for(let i=0;i<60;i++){const a=i/60*6.283,v=1+Math.random()*3;ch.push({x:px,y:py,dx:Math.cos(a)*v,dy:Math.sin(a)*v,t:1,h})}}
+function pintar(t){
+x.clearRect(0,0,W,H);
+for(const l of luces){x.fillStyle=`rgba(255,240,200,${.35+.35*Math.sin(t/600+l.x*20)})`;x.beginPath();x.arc(l.x*W,(l.y*H+(calma?0:t/90))%H,l.r,0,7);x.fill()}
+ch=ch.filter(p=>p.t>0);
+for(const p of ch){p.x+=p.dx;p.y+=p.dy;p.dy+=.035;p.dx*=.98;p.t-=.012;x.fillStyle=`hsla(${p.h},95%,70%,${Math.max(p.t,0)})`;x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill()}
+if(!calma){
+for(const f of faroles){const y=H+40-((t*f.v+f.y*(H+80))%(H+80)),px=f.x*W+Math.sin(t/900+f.y*9)*14;x.shadowColor='#ffb347';x.shadowBlur=22;x.fillStyle='rgba(255,180,80,.75)';x.beginPath();x.roundRect?x.roundRect(px,y,14,19,5):x.rect(px,y,14,19);x.fill()}
+const k=(t%4200)/700;if(k<1){const sx=W*(.9-k*.6),sy=H*(.05+k*.25);x.strokeStyle=`rgba(255,255,255,${1-k})`;x.lineWidth=2;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx+70,sy-30);x.stroke()}
+x.shadowBlur=0}
+requestAnimationFrame(pintar)}
+requestAnimationFrame(pintar);
+const azar=()=>fuego(W*(.1+.8*Math.random()),H*(.1+.4*Math.random()));
+document.getElementById('s').onclick=()=>{
+if(m.classList.contains('abriendo'))return;
+m.classList.add('abriendo');
+if(!calma){for(let i=0;i<8;i++)setTimeout(azar,i*300);setInterval(()=>{if(!document.hidden)azar()},1800)}
+setTimeout(()=>m.classList.add('leer'),calma?0:1500)};
+</script>
+</body>
+</html>
